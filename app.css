@@ -1,0 +1,7 @@
+.MuiBadge-anchorOriginTopRightRectangle{
+    background : #47084e;
+}
+
+.MuiButton-root.Mui-disabled{
+    color: rgb(180 173 173) !important;
+}

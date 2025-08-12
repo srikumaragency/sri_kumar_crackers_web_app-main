@@ -1,0 +1,23 @@
+.main {
+  background: #fed700;
+  min-height: 92vh;
+}
+
+#root{
+  background: #fed700;
+}
+
+@keyframes blinker {
+  50% {
+      opacity: 0;
+  }
+}
+
+.blink {
+  animation: blinker 1.5s linear infinite;
+  color: rgb(25, 0, 255);
+  font-size: 2em;
+  /* Larger, responsive font size */
+  margin-bottom: 20px;
+  text-align: center;
+}
