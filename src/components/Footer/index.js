@@ -7,7 +7,7 @@ export default function Footer() {
         <Grid container  style={{ background: '#47084e' }}>
             <Grid item xs={12} direction='column' style={{textAlign :'center' , padding:'10px'}}>
                 <Typography variant='h6' style={{color: '#fbca1e'}}>
-                    © Sri Kumar Agency - All rights reserved.
+                    License No. 206/2025 | © Sri Kumar Crackers - All rights reserved.
                 </Typography>
                 <Typography variant='h7' style={{color: '#ffff'}}>
                     Developed & maintained by Ituz Solutions Private Limited

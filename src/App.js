@@ -71,7 +71,7 @@ const App = () => {
         role='presentation'
         className={classes.whatsapp}
         onClick={() => {
-          window.open('https://wa.me/+919094333004', '_blank');
+          window.open('https://wa.me/+919094333005', '_blank');
         }}
       >
         <Fab size='small'>

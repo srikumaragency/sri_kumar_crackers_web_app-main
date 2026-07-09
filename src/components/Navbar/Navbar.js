@@ -49,7 +49,7 @@ const Navbar = () => {
                   className={classes.title}
                   color="inherit"
                 >
-                  Complete Order
+                  Submit Enquiry
                 </Typography>
               </CustomTooltip>
               {/* <Typography variant='p' style={{ margin: 5, color: '#ffff' }}>|</Typography> */}
@@ -58,7 +58,7 @@ const Navbar = () => {
                 className={classes.titleCall}
                 color="inherit"
               >
-                Any queries?&nbsp;&nbsp;{<PhoneIcon style={{ height: '15px' }} />} 9094333004
+                Any queries?&nbsp;&nbsp;{<PhoneIcon style={{ height: '15px' }} />} 9094333005
               </Typography> */}
               <Divider orientation="vertical" style={{ margin: 5, color: '#ffff' }} />
             </> : pathname === '/' ?
@@ -70,15 +70,14 @@ const Navbar = () => {
                   className={classes.title}
                   color="inherit"
                 >
-                  Shop Now
-                </Typography>
+                  Catalog </Typography>
               </CustomTooltip>
               : <Typography
                 variant="h7"
                 className={classes.titleCall}
                 color="inherit"
               >
-                Any queries?&nbsp;&nbsp;{<PhoneIcon style={{ height: '15px' }} />} 9094333004 &nbsp;
+                Any queries?&nbsp;&nbsp;{<PhoneIcon style={{ height: '15px' }} />} 9094333005 &nbsp;
               </Typography>
           }
 

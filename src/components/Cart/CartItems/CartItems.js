@@ -496,9 +496,9 @@ const CartItems = () => {
           {minOrderErr && totalPrice.toFixed(2) < 2000 && (
             <h5 style={{ color: 'red' }}>Please order above ₹ 2000</h5>
           )}
-          <p style={{color: '#1900FF'}}>Diwali Online Booking Closed: Please note that our Diwali online booking has closed as of October 20, 2024. We will resume sending parcels starting November 5th for Christmas and New Year.</p>
+          {/* <p style={{color: '#1900FF'}}>Diwali Online Booking Closed: Please note that our Diwali online booking has closed as of October 20, 2024. We will resume sending parcels starting November 5th for Christmas and New Year.</p>
           <p style={{color:'#1900FF'}}>For any queries or clarifications, feel free to call us at 9094333005.</p>
-          <p className='blink'>For direct shopping, please visit our Sivakasi Depot or our Chennai retail outlet at Mogappair West, opposite D.R. Super Market.</p>
+          <p className='blink'>For direct shopping, please visit our Sivakasi Depot or our Chennai retail outlet at Mogappair West, opposite D.R. Super Market.</p> */}
         </Grid>
       </div>
       {openSucess && (

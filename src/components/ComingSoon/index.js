@@ -38,24 +38,9 @@ export default function ComingSoon() {
 
     const contactDetails = [
         {
-            name: 'Gmail',
-            info: 'srikumaragency2@gmail.com',
-            action: () => { window.open('mailto:srikumaragency2@gmail.com', "_blank") }
-        },
-        {
-            name: 'Whatsapp',
-            info: '+91-9094333004',
-            action: () => { window.open('https://wa.me/+919094333004', "_blank") }
-        },
-        {
-            name: 'Mobile',
-            info: '+91-9094333005',
-            action: () => { window.open('tel:+919094333005', "_blank") }
-        },
-        {
             name: 'Location',
-            info: '12/417/4, Jeyam Nagar,\nMeenampatti,Sivakasi-626189.',
-            landmark: 'Near SSSS Function Hall (4S மஹால்)',
+            info: '12/417/4, Jeyam Nagar,\nRathnapuri Nagar,Sivakasi-626189.',
+            landmark: 'Sivakasi to Sattur Road',
             action: () => { window.open('https://maps.app.goo.gl/vDdnKfquNJg1YdQ89', "_blank") }
         },
 
@@ -157,27 +142,16 @@ export default function ComingSoon() {
                                 />
                             })}
                         </Grid>
-                        <Grid item xs={12}>
-                            <Typography variant='h6' style={{ color: '#ffff', fontWeight: 'bold' }}>
-                                தீபாவளி என்றவுடன் நினைவுக்கு வருவது எங்க ஊரு சிவகாசி !</Typography>
-                            <br></br>
-                            <Typography variant='h6' style={{ color: '#ffff', fontWeight: 'bold' }}>
-                                பட்டாசுகள் என்றவுடன் நினைவுக்கு வருவது  ஸ்ரீ குமார் பட்டாசுகள் !!!</Typography>
-                            <br></br>
+                        <Grid item xs={12}>                            
                             <PriceListDialog />
                             <br></br>
-                            <Typography variant='h6' style={{ color: '#ffff', fontWeight: 'bold' }}>
-                                தரமான பட்டாசுகளை உற்பத்தி  விலைக்கே வாங்கிட வருகை தாருங்கள் சிவகாசி, ஸ்ரீ குமார் பட்டாசுகள் !!!
-                            </Typography>
                             <br></br>
-                            <Typography variant='h6' style={{ color: '#ffff', fontWeight: 'bold' }}>
-                                தற்போது ஆன்லைனிலும் ஆர்டர் செய்யலாம்.</Typography>
-                            <Typography variant='h6' style={{ color: '#ffff', fontWeight: 'bold' }}>
-                                ₹ 3,000/- மேல் பட்டாசுகள் வாங்கும் அனைவருக்கும் சிறப்பு பரிசுகள்.
-                            </Typography>
-                            <br></br>
-                            <Typography variant='h6' style={{ color: '#ffff', fontWeight: 'bold' }}>
-                                உங்கள் வீட்டு விஷேசங்கள், கோவில் திருவிழாக்கள் மற்றும் தீபாவளிக்கு தேவயான  அனைத்து விதமான பட்டாசுகள், வானவேடிக்கைகளை மொத்த விலைக்கே தமிழ்நாடு முழுவதம் பாதுகாப்பாக அனுப்புகிறோம்.
+                            <Typography variant='caption' style={{ color: '#ffff', fontWeight: 'bold' }}>
+                              Disclaimer<br></br>
+In accordance with the Supreme Court Order of 2018, the online sale, purchase, or transaction of firecrackers is strictly prohibited in India.
+This website does not support or facilitate the sale, purchase, or online ordering of firecrackers. Our service is limited to providing price information and estimation tools for reference purposes only.
+No purchase, order, or sale can be made through this site. By continuing to use this website, you acknowledge and agree to this policy.
+We operate as a 100% legal and licensed business under License No: 206/2025.  
                             </Typography>
                         </Grid>
                         <Grid container
