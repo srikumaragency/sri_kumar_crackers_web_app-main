@@ -32,7 +32,6 @@ const Products = () => {
 
   useEffect(() => {
     dispatch(allActions.productsActions.fetchProducts());
-    dispatch(allActions.cartActions.addPackagingPrice(0));
   }, [dispatch]);
 
   useEffect(() => {

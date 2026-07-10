@@ -7,7 +7,6 @@ import {
   INCREASE,
   REMOVE_ITEM,
   ZERO_TO_PRODUCT,
-  ADD_PACKAGING_PRICE
 } from '../constants/actionTypes';
 
 const showAlert = (show = false, type = '', msg = '') => ({ show, type, msg });
@@ -43,7 +42,7 @@ const cartReducer = (state = initialCartState, { type, payload }) => {
           actualPrice: 0,
         }
       );
-      totalPrice = parseFloat(totalPrice.toFixed(2)) + parseFloat(state.packagingPrice.toFixed(2));
+      totalPrice = parseFloat(totalPrice.toFixed(2));
       return { ...state, amount, actualPrice, totalPrice };
     }
     case ADD_TO_CART:
@@ -140,10 +139,7 @@ const cartReducer = (state = initialCartState, { type, payload }) => {
     case CLEAR_ALERT: {
       return { ...state, alert: showAlert() };
     }
-    case ADD_PACKAGING_PRICE: {
-      state.packagingPrice = payload;
-      return { ...state};
-    }
+
     default:
       return state;
   }

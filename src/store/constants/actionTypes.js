@@ -7,7 +7,6 @@ export const CLEAR_CART = 'CLEAR_CART';
 export const GET_TOTALS = 'GET_TOTALS';
 export const CLEAR_ALERT = 'CLEAR_ALERT';
 export const ZERO_TO_PRODUCT = 'ZERO_TO_PRODUCT'
-export const ADD_PACKAGING_PRICE = 'ADD_PACKAGING_PRICE';
 
 // products
 export const LOADING = 'LOADING';

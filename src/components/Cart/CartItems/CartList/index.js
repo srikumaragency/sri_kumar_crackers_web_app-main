@@ -9,6 +9,7 @@ import {
 import allActions from '../../../../store/actions';
 import { useDispatch, useSelector } from 'react-redux';
 import HighlightOffIcon from '@material-ui/icons/HighlightOff';
+import { api_url } from '../../../../config';
 
 export default function FolderList({
   code,
@@ -54,7 +55,7 @@ export default function FolderList({
           <ListItemAvatar>
             <img
               alt={title}
-              src={`https://www.srikumarcrackers.com/api/image/gallery/${image}`}
+              src={`${api_url}/image/gallery/${image}`}
               style={{ width: '60px' }}
             />
           </ListItemAvatar>

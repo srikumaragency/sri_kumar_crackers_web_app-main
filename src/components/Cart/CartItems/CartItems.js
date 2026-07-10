@@ -24,12 +24,12 @@ import { api_url } from '../../../config';
 import { Divider } from '@material-ui/core';
 import _ from 'lodash';
 import { Spinner } from '../../../components';
+import Autocomplete from '@material-ui/lab/Autocomplete';
 
 const axios = require('axios').default;
 
 const selectCart = (state) => state.cart.cart;
 const selectTotalPrice = (state) => state.cart.totalPrice;
-const selectPackagingPrice = (state) => state.cart.packagingPrice;
 
 const CartItems = () => {
   const tnDelvDate = 4;
@@ -39,7 +39,7 @@ const CartItems = () => {
 
   const totalPrice = useSelector(selectTotalPrice);
   const actualPrice = useSelector((state) => state.cart.actualPrice);
-  const packagingPrice = useSelector(selectPackagingPrice);
+
 
   const dispatch = useDispatch();
   const history = useHistory();
@@ -48,9 +48,11 @@ const CartItems = () => {
   const [districtList, setDistrictList] = useState([]);
   const [collectionPointList, setCollectionPointList] = useState([]);
 
-  const packageTypeList = [
-    'Extra Cover white sack',
-    'Brown Packaging Carton Box',
+  const deliveryPreferenceList = [
+    '🚚 Transport Office Delivery',
+    '📍 Nearest Area Delivery',
+    '🏠 Door Delivery (Chennai Only)',
+    '✅ No Preference',
   ];
 
   const [name, setName] = useState('');
@@ -60,7 +62,7 @@ const CartItems = () => {
   const [city, setCity] = useState('');
   const [pickup, setPickup] = useState('');
   const [address, setAddres] = useState('');
-  const [packageType, setPackageType] = useState(packageTypeList[0]);
+  const [packageType, setPackageType] = useState(deliveryPreferenceList[0]);
   const [errorFalg, setErrorFlag] = useState(false);
   const [openSucess, setOpenSucess] = useState(false);
   const [cartList, setCartList] = useState([]);
@@ -70,31 +72,46 @@ const CartItems = () => {
   const [transportPhone, setTransportPhone] = useState('');
   const [openError, setOpenError] = useState(false);
   const [disableConfirm, setDisableConfirm] = useState(false);
+  const [aadhaarFile, setAadhaarFile] = useState(null);
 
   const handleOrder = () => {
     if (totalPrice.toFixed(2) >= 2000) {
       setMinOrderErr(false);
 
-      if (name === '' || phone === '' || city === '' || state === '') {
+      if (
+        name === '' ||
+        phone === '' ||
+        city === '' ||
+        state === '' ||
+        (state !== 'Tamil Nadu' && !aadhaarFile)
+      ) {
         setErrorFlag(true);
       } else {
         setDisableConfirm(true);
-        const body = {
-          name,
-          email,
-          phone,
-          state,
-          address,
-          city,
-          transportPhone,
-          totalPrice,
-          pickup,
-          order: cartList.filter((c) => c.qty),
-          deliveryDate,
-          packageType,
-        };
+        const formData = new FormData();
+        formData.append('name', name);
+        formData.append('email', email);
+        formData.append('phone', phone);
+        formData.append('state', state);
+        formData.append('address', address);
+        formData.append('city', city);
+        formData.append('transportPhone', transportPhone);
+        formData.append('totalPrice', totalPrice);
+        formData.append('pickup', pickup);
+        formData.append('order', JSON.stringify(cartList.filter((c) => c.qty)));
+        formData.append('deliveryDate', deliveryDate);
+        formData.append('packageType', packageType);
+
+        if (state !== 'Tamil Nadu' && aadhaarFile) {
+          formData.append('document', aadhaarFile);
+        }
+
         axios
-          .post(`${api_url}/estimate`, body)
+          .post(`${api_url}/estimate`, formData, {
+            headers: {
+              'Content-Type': 'multipart/form-data',
+            },
+          })
           .then(async function (res) {
             setEstimateId(res.data.estimateId);
             setOpenSucess(true);
@@ -196,28 +213,12 @@ const CartItems = () => {
     return `${day}/${month}/${year}`;
   }
 
-  useEffect(()=>{
-    dispatch(cartActions.addPackagingPrice(100));
-    // dispatch(cartActions.getTotals());
-  },[dispatch])
-
   function onChangePackageType(e) {
     const selectedPackageType = e.target.value;
     setPackageType(selectedPackageType);
-    if (selectedPackageType === packageTypeList[0]) {
-      if (packagingPrice === 0) {
-        dispatch(cartActions.addPackagingPrice(100));
-        // dispatch(cartActions.getTotals());
-      }
-    } else {
-      if (packagingPrice === 100) {
-        dispatch(cartActions.addPackagingPrice(0));
-        // dispatch(cartActions.getTotals());
-      }
-    }
   }
 
-  const amt = actualPrice.toFixed(2) - (totalPrice.toFixed(2) - packagingPrice.toFixed(2));
+  const amt = actualPrice.toFixed(2) - totalPrice.toFixed(2);
 
   return (
     <>
@@ -255,12 +256,7 @@ const CartItems = () => {
               </Typography>
             </Grid>
           </ListItem>
-          <ListItem>
-            <Grid container alignItems='center' justify='space-between'>
-              <Typography variant='h6'>Packaging</Typography>
-              <Typography variant='h5'>{parseFloat(packagingPrice).toFixed(2)}</Typography>
-            </Grid>
-          </ListItem>
+
           <Divider />
           <ListItem>
             <Grid container alignItems='center' justify='space-between'>
@@ -280,7 +276,7 @@ const CartItems = () => {
           align='center'
           title={totalPrice}
         >
-          You will save ₹ {amt.toFixed(2)} on this order
+          You save ₹ {amt.toFixed(2)} on this order
         </Typography>
 
         <Grid container spacing={1} style={{ paddingTop: '10px' }}>
@@ -330,9 +326,13 @@ const CartItems = () => {
               <Select
                 value={state}
                 onChange={(e) => {
-                  setState(e.target.value);
+                  const val = e.target.value;
+                  setState(val);
                   setCity('');
                   setPickup('');
+                  if (val === 'Tamil Nadu') {
+                    setAadhaarFile(null);
+                  }
                 }}
                 label='State *'
               >
@@ -347,53 +347,45 @@ const CartItems = () => {
             </FormControl>
           </Grid>
           <Grid item xs={12} md={6}>
-            <FormControl
-              variant='outlined'
-              style={{ width: '100%' }}
-              error={errorFalg && city === ''}
-            >
-              <InputLabel>City/Town *</InputLabel>
-              <Select
-                value={city}
-                onChange={(e) => {
-                  setCity(e.target.value);
-                  setPickup('');
-                }}
-                label='City/Town *'
-              >
-                {districtList?.map((c, index) => {
-                  return (
-                    <MenuItem key={c + index} value={c.district}>
-                      {c.district}
-                    </MenuItem>
-                  );
-                })}
-              </Select>
-            </FormControl>
+            <Autocomplete
+              disabled={!state}
+              options={districtList || []}
+              getOptionLabel={(option) => option.district || ''}
+              noOptionsText='No cities found'
+              value={districtList?.find((d) => d.district === city) || null}
+              onChange={(event, newValue) => {
+                setCity(newValue ? newValue.district : '');
+                setPickup('');
+              }}
+              renderInput={(params) => (
+                <TextField
+                  {...params}
+                  label='City/Town *'
+                  variant='outlined'
+                  error={errorFalg && city === ''}
+                />
+              )}
+            />
           </Grid>
 
           <Grid item xs={12} md={6}>
-            <FormControl variant='outlined' style={{ width: '100%' }}>
-              <InputLabel>Collection Point</InputLabel>
-              <Select
-                value={pickup}
-                onChange={(e) => {
-                  setPickup(e.target.value);
-                }}
-                label='Collection Point'
-              >
-                {collectionPointList.map((pick, index) => {
-                  return (
-                    <MenuItem
-                      key={pick.collectionpoint + index}
-                      value={pick.collectionpoint}
-                    >
-                      {pick.collectionpoint}
-                    </MenuItem>
-                  );
-                })}
-              </Select>
-            </FormControl>
+            <Autocomplete
+              disabled={!city}
+              options={collectionPointList || []}
+              getOptionLabel={(option) => option.collectionpoint || ''}
+              noOptionsText='No collection points found'
+              value={collectionPointList?.find((p) => p.collectionpoint === pickup) || null}
+              onChange={(event, newValue) => {
+                setPickup(newValue ? newValue.collectionpoint : '');
+              }}
+              renderInput={(params) => (
+                <TextField
+                  {...params}
+                  label='Collection Point'
+                  variant='outlined'
+                />
+              )}
+            />
           </Grid>
           <Grid item xs={12} md={6}>
             <TextField
@@ -420,21 +412,20 @@ const CartItems = () => {
             />
           </Grid>
 
-          <Grid item xs={12} md={6}>
+          <Grid item xs={12} md={4}>
             <FormControl
               variant='outlined'
               style={{ width: '100%' }}
-              error={errorFalg && state === ''}
             >
-              <InputLabel>Packaging Type</InputLabel>
+              <InputLabel>Delivery Preference</InputLabel>
               <Select
                 value={packageType}
                 onChange={(e) => {
                   onChangePackageType(e);
                 }}
-                label='Packaging Type'
+                label='Delivery Preference'
               >
-                {packageTypeList.map((s, index) => {
+                {deliveryPreferenceList.map((s, index) => {
                   return (
                     <MenuItem key={s + index} value={s}>
                       {s}
@@ -444,10 +435,12 @@ const CartItems = () => {
               </Select>
             </FormControl>
           </Grid>
-          <Grid item xs={12} md={6}>
+          <Grid item xs={12} md={8}>
             <TextField
-              label='Referred by'
+              label='Referred by / Delivery Note'
               variant='outlined'
+              multiline
+              rows={2}
               className={classes.formStyle}
               value={email}
               onChange={(e) => {
@@ -455,8 +448,76 @@ const CartItems = () => {
               }}
             />
           </Grid>
+          {state && state !== 'Tamil Nadu' && (
+            <Grid item xs={12}>
+              <FormControl
+                variant='outlined'
+                style={{ width: '100%', padding: '10px 0px' }}
+                error={errorFalg && !aadhaarFile}
+              >
+                <Typography
+                  variant='body1'
+                  style={{
+                    marginBottom: '8px',
+                    fontWeight: 'bold',
+                    color: '#000000',
+                  }}
+                >
+                  Upload Aadhaar Card (Required for transport outside Tamil Nadu) *
+                </Typography>
+                <input
+                  accept='image/png, image/jpeg, image/jpg, application/pdf'
+                  style={{ display: 'none' }}
+                  id='aadhaar-file-upload'
+                  type='file'
+                  onChange={(e) => {
+                    const file = e.target.files[0];
+                    if (file) {
+                      if (file.size > 5 * 1024 * 1024) {
+                        alert('File size exceeds 5MB limit.');
+                        return;
+                      }
+                      setAadhaarFile(file);
+                    }
+                  }}
+                />
+                <label htmlFor='aadhaar-file-upload'>
+                  <Button
+                    variant='contained'
+                    component='span'
+                    style={{
+                      background: '#fed700',
+                      color: '#46074e',
+                      fontWeight: 'bold',
+                      textTransform: 'none',
+                    }}
+                  >
+                    Choose Aadhaar Document
+                  </Button>
+                </label>
+                {aadhaarFile ? (
+                  <Typography
+                    variant='body2'
+                    style={{ marginTop: '8px', color: '#46074e', fontWeight: 'bold' }}
+                  >
+                    Selected: {aadhaarFile.name}
+                  </Typography>
+                ) : (
+                  errorFalg && (
+                    <Typography
+                      variant='caption'
+                      color='error'
+                      style={{ marginTop: '8px', fontWeight: 'bold' }}
+                    >
+                      Aadhaar card upload is mandatory for transport outside Tamil Nadu.
+                    </Typography>
+                  )
+                )}
+              </FormControl>
+            </Grid>
+          )}
           {/* Commanded due to online order closed. Need to uncommand when resuming the Online Order*/}
-          
+
           {/* <Grid item xs={12} md={12} sx={{ display: 'none'}}>
             <Typography
               variant='h4'
@@ -468,7 +529,7 @@ const CartItems = () => {
             >
               Delivery Date : {deliveryDate}
             </Typography>
-          </Grid> */}  
+          </Grid> */}
 
           <Button
             size='large'
@@ -508,7 +569,7 @@ const CartItems = () => {
             setOpenSucess(false);
             dispatch(cartActions.clearCart());
             window.open(
-              `https://www.srikumarcrackers.com/api/product/estimatePdf/${estimateId}.pdf`,
+              `${api_url}/product/estimatePdf/${estimateId}.pdf`,
               '_blank'
             );
             history.push('/products');

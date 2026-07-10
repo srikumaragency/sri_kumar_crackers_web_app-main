@@ -14,6 +14,7 @@ import Modal from '../../Modal/Modal';
 import useStyles from './styles';
 import AddIcon from '@material-ui/icons/Add';
 import RemoveIcon from '@material-ui/icons/Remove';
+import { api_url } from '../../../config';
 
 
 const selectCart = (state) => state.cart.cart;
@@ -43,7 +44,7 @@ const Product = ({ code
         classes={{
           root: classes.media,
         }}
-        image={`https://www.srikumarcrackers.com/api/image/gallery/${image}`}
+        image={`${api_url}/image/gallery/${image}`}
         title={productName}
         onClick={() => setShowModal(!showModal)}
         onError={process.env.PUBLIC_URL + `/Imgs/Default.jpg`}

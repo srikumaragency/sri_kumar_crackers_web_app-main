@@ -13,6 +13,7 @@ import Modal from '../../Modal/Modal';
 import { useDispatch, useSelector } from 'react-redux';
 import allActions from '../../../store/actions';
 import YouTubeIcon from '@material-ui/icons/YouTube';
+import { api_url } from '../../../config';
 // import SkipPreviousIcon from '@material-ui/icons/SkipPrevious';
 // import PlayArrowIcon from '@material-ui/icons/PlayArrow';
 // import SkipNextIcon from '@material-ui/icons/SkipNext';
@@ -211,7 +212,7 @@ export default function SmallProduct({
     <Card className={classes.root}>
       <CardMedia
         className={classes.cover}
-        image={`https://www.srikumarcrackers.com/api/image/gallery/${image}`}
+        image={`${api_url}/image/gallery/${image}`}
         title={productName}
         onClick={() => setShowModal(!showModal)}
         onError={process.env.PUBLIC_URL + `/Imgs/Default.jpg`}

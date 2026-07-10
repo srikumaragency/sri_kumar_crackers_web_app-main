@@ -4,6 +4,7 @@ import { Card, CardContent, CardMedia, IconButton, Typography, Grid, TextField }
 import Modal from '../../../Modal/Modal';
 import { useDispatch, useSelector } from 'react-redux';
 import allActions from '../../../../store/actions';
+import { api_url } from '../../../../config';
 import DeleteIcon from '@material-ui/icons/Delete';
 import SkipPreviousIcon from '@material-ui/icons/SkipPrevious';
 import PlayArrowIcon from '@material-ui/icons/PlayArrow';
@@ -65,7 +66,7 @@ export default function SmallProduct({ code, image, title, price, qty, discounte
         <Card className={classes.root}>
             <CardMedia
                 className={classes.cover}
-                image={`https://www.srikumarcrackers.com/api/image/gallery/${image}`}
+                image={`${api_url}/image/gallery/${image}`}
                 title={title}
                 onClick={() => setShowModal(!showModal)}
                 onError={process.env.PUBLIC_URL + `/Imgs/Default.jpg`}
