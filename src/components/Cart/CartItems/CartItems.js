@@ -31,6 +31,13 @@ const axios = require('axios').default;
 const selectCart = (state) => state.cart.cart;
 const selectTotalPrice = (state) => state.cart.totalPrice;
 
+const deliveryPreferenceHelperText = {
+  '🚚 Transport Office Delivery': 'Your parcel will be delivered to the selected transport office. The LLR/Consignment copy will be shared with you via WhatsApp after dispatch. Please collect your parcel within 2 days of its arrival. Sri Kumar Agencies reserves the right to select or change the transport service provider based on service availability, destination coverage, operational requirements, and timely delivery.',
+  '📍 Nearest Area Delivery': 'If direct delivery is not available in your selected city, we will arrange delivery to the nearest available transport office or service location. Please ensure that the mobile number provided is active and reachable, as the transport representative may contact you when the vehicle is near your location.',
+  '🏠 Door Delivery (Chennai Only)': 'Door Delivery is subject to service availability and may involve additional handling and transport charges. If Door Delivery is unavailable in your area, or if you do not wish to pay the applicable charges, please inform us within 2 days of placing your order. Otherwise, your order will be dispatched through the nearest transport office after prior intimation. Please ensure that the mobile number provided is active and reachable, as our transport representative may contact you to confirm Door Delivery when the vehicle is in your area.',
+  '✅ No Preference': 'We will choose the most suitable delivery option based on your location, transport availability, delivery time, and cost to ensure timely and safe delivery of your order.'
+};
+
 const CartItems = () => {
   const tnDelvDate = 4;
   const outTnDelvDate = 7;
@@ -72,7 +79,7 @@ const CartItems = () => {
   const [transportPhone, setTransportPhone] = useState('');
   const [openError, setOpenError] = useState(false);
   const [disableConfirm, setDisableConfirm] = useState(false);
-  const [aadhaarFile, setAadhaarFile] = useState(null);
+
 
   const handleOrder = () => {
     if (totalPrice.toFixed(2) >= 2000) {
@@ -82,8 +89,7 @@ const CartItems = () => {
         name === '' ||
         phone === '' ||
         city === '' ||
-        state === '' ||
-        (state !== 'Tamil Nadu' && !aadhaarFile)
+        state === ''
       ) {
         setErrorFlag(true);
       } else {
@@ -101,10 +107,6 @@ const CartItems = () => {
         formData.append('order', JSON.stringify(cartList.filter((c) => c.qty)));
         formData.append('deliveryDate', deliveryDate);
         formData.append('packageType', packageType);
-
-        if (state !== 'Tamil Nadu' && aadhaarFile) {
-          formData.append('document', aadhaarFile);
-        }
 
         axios
           .post(`${api_url}/estimate`, formData, {
@@ -330,9 +332,6 @@ const CartItems = () => {
                   setState(val);
                   setCity('');
                   setPickup('');
-                  if (val === 'Tamil Nadu') {
-                    setAadhaarFile(null);
-                  }
                 }}
                 label='State *'
               >
@@ -448,74 +447,28 @@ const CartItems = () => {
               }}
             />
           </Grid>
-          {state && state !== 'Tamil Nadu' && (
+          {packageType && deliveryPreferenceHelperText[packageType] && (
             <Grid item xs={12}>
-              <FormControl
-                variant='outlined'
-                style={{ width: '100%', padding: '10px 0px' }}
-                error={errorFalg && !aadhaarFile}
+              <Typography
+                variant='body2'
+                style={{
+                  color: '#46074e',
+                  background: '#ffffcc',
+                  padding: '10px 15px',
+                  borderRadius: '4px',
+                  borderLeft: '4px solid #fed700',
+                  marginTop: '-8px',
+                  marginBottom: '8px',
+                  fontStyle: 'italic',
+                }}
               >
-                <Typography
-                  variant='body1'
-                  style={{
-                    marginBottom: '8px',
-                    fontWeight: 'bold',
-                    color: '#000000',
-                  }}
-                >
-                  Upload Aadhaar Card (Required for transport outside Tamil Nadu) *
-                </Typography>
-                <input
-                  accept='image/png, image/jpeg, image/jpg, application/pdf'
-                  style={{ display: 'none' }}
-                  id='aadhaar-file-upload'
-                  type='file'
-                  onChange={(e) => {
-                    const file = e.target.files[0];
-                    if (file) {
-                      if (file.size > 5 * 1024 * 1024) {
-                        alert('File size exceeds 5MB limit.');
-                        return;
-                      }
-                      setAadhaarFile(file);
-                    }
-                  }}
-                />
-                <label htmlFor='aadhaar-file-upload'>
-                  <Button
-                    variant='contained'
-                    component='span'
-                    style={{
-                      background: '#fed700',
-                      color: '#46074e',
-                      fontWeight: 'bold',
-                      textTransform: 'none',
-                    }}
-                  >
-                    Choose Aadhaar Document
-                  </Button>
-                </label>
-                {aadhaarFile ? (
-                  <Typography
-                    variant='body2'
-                    style={{ marginTop: '8px', color: '#46074e', fontWeight: 'bold' }}
-                  >
-                    Selected: {aadhaarFile.name}
-                  </Typography>
-                ) : (
-                  errorFalg && (
-                    <Typography
-                      variant='caption'
-                      color='error'
-                      style={{ marginTop: '8px', fontWeight: 'bold' }}
-                    >
-                      Aadhaar card upload is mandatory for transport outside Tamil Nadu.
-                    </Typography>
-                  )
-                )}
-              </FormControl>
+                <strong>ℹ️ Important Information</strong>
+                <br />
+                {deliveryPreferenceHelperText[packageType]}
+              </Typography>
             </Grid>
           )}
+
           {/* Commanded due to online order closed. Need to uncommand when resuming the Online Order*/}
 
           {/* <Grid item xs={12} md={12} sx={{ display: 'none'}}>
@@ -577,6 +530,7 @@ const CartItems = () => {
           estimateId={estimateId}
           name={name}
           deliveryDate={deliveryDate}
+          stateName={state}
         />
       )}
       {openError && (
